@@ -63,6 +63,37 @@ Wanted to start testing and playing with Agentic AI models without breaking the 
 
 Future plan to fully discontinue Opencode and start playing with Claude Code to help me manage and upkeep my server 
 
+# Codex CLI
+
+Terraform defines an unprivileged Debian 13 container named `codex` with 2 vCPUs, 2 GiB of RAM, and an 8 GiB root disk. It uses DHCP on `vmbr1`, VLAN 10, and Proxmox assigns its container ID. Codex runs commands inside the guest and connects to OpenAI for inference.
+
+1. On the Proxmox node, run `pvesm list local --content vztmpl` to check for the Debian 13 template. Download a Debian 13 CT template through Proxmox if needed. Set `codex_template_file_id` in `terraform.tfvars` if its volume ID differs from the default in `codex.tf`.
+2. From this repository, plan and apply only the Codex container. Review the plan and confirm it shows one addition and zero changes or destroys before applying it.
+
+   ```sh
+   terraform init
+   terraform plan -target=proxmox_virtual_environment_container.codex -out=codex.tfplan
+   terraform apply codex.tfplan
+   terraform output -raw codex_container_id
+   ```
+
+3. On the Proxmox node, from this repository or after copying the bootstrap script there, replace `CTID` with the output from Terraform. Run the bootstrap again to update Codex. The guest needs outbound DNS and access to Debian package mirrors and OpenAI.
+
+   ```sh
+   pct exec CTID -- bash -s < scripts/bootstrap-codex.sh
+   pct exec CTID -- runuser -l codex
+   ```
+
+4. Enable device-code login in your ChatGPT security settings or have your workspace admin enable it. From the `codex` shell, run the following and complete the sign-in on a device with a browser. Credentials stay with the guest user. [Codex authentication guide](https://learn.chatgpt.com/docs/auth)
+
+   ```sh
+   export PATH="$HOME/.local/bin:$PATH"
+   codex login --device-auth
+   codex login status
+   ```
+
+5. Clone or copy a project into the guest as the `codex` user, change into its directory, and run `codex`. A first task could be “Summarize this repository and explain how its Terraform resources fit together.” To verify that sandboxed commands work, ask Codex to run `pwd` and report the result. If Proxmox blocks the namespaces Codex needs for its Linux sandbox, use a VM to retain sandboxing. [Codex CLI guide](https://learn.chatgpt.com/docs/codex/cli)
+
 # Speedtest
 
 A speed test monitoring tool that runs speed test against my network every hour to make sure my internet is receiving adaquate speed, low latency and it feeds it to my dashboard for ease of access

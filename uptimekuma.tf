@@ -22,7 +22,7 @@ resource "proxmox_virtual_environment_container" "uptimekuma" {
 
   disk {
     datastore_id = "local"
-    size         = 4
+    size         = 15
   }
 
   network_interface {
