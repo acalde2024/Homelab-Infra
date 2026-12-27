@@ -20,7 +20,7 @@ Well from my last repo, I mainly used Ubuntu + docker enginer to run all my serv
         <dd>- 8GB of RAM</dd>
     <dt>Networking Hardware</dt>
         <dd>- Omada EAP650 AP's</dd>
-        <dd>- TP-Link SG108E Gigabit Switch</dd>
+        <dd>- TP-Link OMADA ES208G Switch</dd>
 
 # Documentation
 
