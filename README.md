@@ -57,11 +57,11 @@ Wanted to configure and manage my own Media server since I have a bunch of DVDs 
 
 Now the tie all factor. A proxy manager. For a while I was going into my server's URL by typing in the IP address and port number. Try to remember which was which was a task. Wanted to have a FQDN to access my server locally and have SSL certs as well without exposing to the internet. That is where I found NGINX Proxy Manager. Using DNS Challange from my Cloudflare domain I can keep my HomeLab private and still have SSL cert. With PiHole acting as my DNS Server, I update my DNS entry to make sure it knows where to point if I type something like monitor.homelab.com (not a real FQDN)
 
-# Opencode 
+# Hermes
 
-Wanted to start testing and playing with Agentic AI models without breaking the bank. I deployed a fully local AI Agent to my server that runs on free model provided to Opencode. ** DISCLAIMER - I never run my API keys, secrets or anything to the free models since they use it to keep training models **
+I decided to discontinue Opencode and learn how to leverage Hermes to create AI agents to help monitor my server as a network admin agent and system admin agent using least privilege. Created a non-root user to avoid running as root within my LXC contaier. Will slowly learn the ropes and undersand how AI can play a big part of my management.
 
-Future plan to fully discontinue Opencode and start playing with Claude Code to help me manage and upkeep my server 
+Idea - Audit Firewall rules, Audit my IPS/IDS logs, run weekly bash scripts that updates my lxc and services and running it as a plan only so I can get notified and approve changes. 
 
 # Speedtest
 
