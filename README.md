@@ -32,7 +32,7 @@ Quick breakdwon on my architecure and how
     <dt>Homarr - Server's Homepage</dt>
     <dt>Jellyfin - Media server</dt>
     <dt>Nginx Proxy mananger - Reverse Proxy</dt>
-    <dt>Opencode - Local Agentic Agent</dt>
+    <dt>Hermes - local AI Agent</dt>
     <dt>SpeedTest - SpeedTest monitoring</dt>
     <dt>UptimeKuma - Uptime Monitoring</dt>
     <dt>VaultWarden - Password Manager</dt>
