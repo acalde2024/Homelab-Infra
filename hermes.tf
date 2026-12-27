@@ -1,7 +1,7 @@
-resource "proxmox_virtual_environment_container" "opencode" {
+resource "proxmox_virtual_environment_container" "hermes" {
   node_name     = var.proxmox_node
   vm_id         = 102
-  description   = "opencode"
+  description   = "hermes"
   tags          = ["Terraform", "AI"]
   unprivileged  = true
   start_on_boot = true
@@ -37,12 +37,12 @@ resource "proxmox_virtual_environment_container" "opencode" {
   }
 
   operating_system {
-    template_file_id = "local:vztmp/debian-13-standard_13.1-2_amd64.tar.zst"
+    template_file_id = "local:vztmpl/debian-13-standard_13.1-2_amd64.tar.zst"
     type             = "debian"
   }
 
   initialization {
-    hostname = "opencode"
+    hostname = "hermes"
 
     ip_config {
       ipv4 {
